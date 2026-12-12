@@ -1,0 +1,10 @@
+snapshots:
+  - name: snap_products
+    relation: ref('stg_retail__products')
+    description: >
+      Type 2 history of SKU cost and price. Every time a cost or list price
+      changes, the old row is closed (dbt_valid_to) and a new one is added.
+    config:
+      unique_key: sku_id
+      strategy: check
+      check_cols: [unit_cost, list_price]

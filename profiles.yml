@@ -1,0 +1,31 @@
+# Local profile: runs on DuckDB, no warehouse account needed.
+# Use it with:  dbt build --profiles-dir .
+retail_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: retail_analytics.duckdb
+      threads: 4
+
+    # The same models run on Snowflake or BigQuery: install the adapter
+    # (dbt-snowflake / dbt-bigquery), point the sources at loaded tables, and
+    # add a target like one of these.
+    #
+    # snowflake:
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   authenticator: externalbrowser
+    #   role: TRANSFORMER
+    #   warehouse: TRANSFORMING
+    #   database: ANALYTICS
+    #   schema: dbt_dev
+    #   threads: 8
+    #
+    # bigquery:
+    #   type: bigquery
+    #   method: oauth
+    #   project: "{{ env_var('GCP_PROJECT') }}"
+    #   dataset: dbt_dev
+    #   threads: 8

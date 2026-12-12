@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_planning__sales_targets
+    description: Monthly revenue target per region.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "target_month || '|' || region"
+    columns:
+      - name: target_month
+        description: First day of the target month.
+        data_tests: [not_null]
+      - name: region
+        data_tests: [not_null]
+      - name: target_revenue
+        description: Revenue target in IDR.
+        data_tests: [not_null, is_non_negative]

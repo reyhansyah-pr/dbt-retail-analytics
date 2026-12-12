@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fct_order_lines
+    description: >
+      One row per order line with the full revenue waterfall (gross revenue,
+      discount, net revenue, cost of goods, gross margin). Built incrementally.
+    columns:
+      - name: order_line_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: net_revenue
+        description: Gross revenue minus discount, in IDR.
+        data_tests: [not_null, is_non_negative]
+      - name: is_recognised_revenue
+        description: True only for completed orders. Use this filter for revenue reporting.
+
+  - name: fct_orders
+    description: One row per sales order, with totals rolled up from its lines.
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: gross_margin_pct
+        description: Gross margin as a share of net revenue.
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: -1
+                max_value: 1
+
+  - name: dim_customers
+    description: >
+      One row per retail outlet, with lifetime value, ABC segment and activity
+      status. Activity is measured against the last date in the data, so results
+      don't change depending on when the model runs.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: abc_segment
+        description: A = customers making up the first 80% of revenue, B = next 15%, C = last 5%.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C']
+      - name: activity_status
+        description: Active (ordered in last 30 days), At risk (31-90 days), Churned (90+ days) or Never ordered.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Active', 'At risk', 'Churned', 'Never ordered']
+
+  - name: dim_products
+    description: One row per SKU.
+    columns:
+      - name: sku_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: Calendar table, one row per day from 2024-01-01 to 2025-12-31.
+    columns:
+      - name: date_day
+        description: Primary key.
+        data_tests: [unique, not_null]

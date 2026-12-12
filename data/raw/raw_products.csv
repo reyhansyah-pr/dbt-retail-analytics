@@ -1,0 +1,19 @@
+sku_id,product_name,brand,category,pack_size,unit_cost,list_price,launched_at
+SKU-0001,Mineral Water,Aqua Pure,WATER,600ml x24,38000,52000,2022-01-17
+SKU-0002,Mineral Water,Aqua Pure,  Water ,1500ml x12,41000,56000,2023-07-11
+SKU-0003,Sparkling Water,Aqua Pure,Water,330ml x24,72000,99000,2023-10-08
+SKU-0004,UHT Milk Full Cream,Dairy Fresh,Dairy,1L x12,165000,215000,2021-10-04
+SKU-0005,UHT Milk Low Fat,Dairy Fresh,Dairy,1L x12,170000,222000,2023-01-25
+SKU-0006,Yogurt Drink Strawberry,Dairy Fresh,DAIRY,200ml x24,118000,158000,2023-02-25
+SKU-0007,Yogurt Drink Original,Dairy Fresh,Dairy,200ml x24,112000,150000,2023-03-19
+SKU-0008,Growing Up Milk Stage 3,Little Steps,Baby Nutrition,800g x6,690000,870000,2023-06-13
+SKU-0009,Growing Up Milk Stage 4,Little Steps,Baby Nutrition,800g x6,650000,820000,2021-10-09
+SKU-0010,Baby Cereal Rice,Little Steps,baby nutrition,120g x12,210000,276000,2023-07-21
+SKU-0011,Baby Cereal Banana,Little Steps,Baby Nutrition,120g x12,214000,282000,2021-12-10
+SKU-0012,Adult Nutrition Vanilla,Nutri Plus,Medical Nutrition,400g x6,540000,702000,2021-10-05
+SKU-0013,Adult Nutrition Chocolate,Nutri Plus,Medical Nutrition,400g x6,548000,712000,2022-04-23
+SKU-0014,Diabetic Formula,Nutri Plus,Medical Nutrition,370g x6,612000,798000,2023-08-05
+SKU-0015,Biscuit Chocolate,Crunchy,Snacks,100g x48,182000,242000,2022-03-08
+SKU-0016,Biscuit Cheese,Crunchy,Snacks,100g x48,176000,236000,2022-08-27
+SKU-0017,Wafer Vanilla,Crunchy,SNACKS,60g x60,142000,190000,2023-10-01
+SKU-0018,Plant-Based Milk Oat,Dairy Fresh,Dairy,1L x12,205000,279000,2025-04-01

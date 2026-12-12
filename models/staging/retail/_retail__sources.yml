@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: retail
+    description: >
+      Raw extracts from the distributor's order management system. Loaded as-is
+      (every column is text), so typing and cleaning happen in staging.
+    config:
+      meta:
+        # dbt-duckdb reads the CSVs directly. On Snowflake/BigQuery, drop this
+        # and point `database`/`schema` at the loaded raw tables instead.
+        external_location: "read_csv('data/raw/{name}.csv', header = true, all_varchar = true)"
+    tables:
+      - name: raw_customers
+        description: One row per retail outlet (customer) the distributor sells to.
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+      - name: raw_products
+        description: One row per SKU.
+        columns:
+          - name: sku_id
+            data_tests: [unique, not_null]
+      - name: raw_orders
+        description: >
+          Sales order headers. The source system re-sends an order when its
+          status changes, so an order_id can appear more than once; the row
+          with the latest updated_at is the current version.
+        columns:
+          - name: order_id
+            data_tests: [not_null]
+      - name: raw_order_lines
+        description: One row per SKU on a sales order.
+        columns:
+          - name: order_line_id
+            data_tests: [unique, not_null]
+
+  - name: planning
+    description: Spreadsheets maintained by the sales planning team.
+    config:
+      meta:
+        external_location: "read_csv('data/raw/{name}.csv', header = true, all_varchar = true)"
+    tables:
+      - name: raw_sales_targets
+        description: Monthly revenue target per region, in IDR.

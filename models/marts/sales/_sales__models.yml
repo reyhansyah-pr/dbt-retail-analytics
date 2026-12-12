@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fct_sales_monthly_by_region
+    description: >
+      Monthly recognised revenue per region compared with the sales plan, plus
+      year-on-year growth. The model has an enforced contract, so a change that
+      breaks the dashboard's columns or types fails the build instead of the report.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: sales_month_region_key
+        description: Surrogate key for month + region.
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests: [unique]
+      - name: sales_month
+        description: First day of the month.
+        data_type: date
+        constraints:
+          - type: not_null
+      - name: region
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: order_count
+        data_type: bigint
+      - name: buying_customers
+        description: Distinct customers with a completed order in the month.
+        data_type: bigint
+      - name: net_revenue
+        data_type: numeric(18, 2)
+      - name: gross_margin
+        data_type: numeric(18, 2)
+      - name: target_revenue
+        data_type: numeric(18, 2)
+      - name: target_attainment_pct
+        description: Net revenue divided by target (1.0 = exactly on target).
+        data_type: double
+      - name: net_revenue_prior_year
+        description: Net revenue for the same region and month a year earlier.
+        data_type: numeric(18, 2)
+      - name: yoy_growth_pct
+        description: Growth versus the same month last year. Null for the first 12 months.
+        data_type: double

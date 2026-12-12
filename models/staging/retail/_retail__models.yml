@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_retail__customers
+    description: Retail outlets, with channel and region names standardised.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Modern Trade', 'General Trade', 'E-commerce']
+      - name: region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Jakarta', 'West Java', 'East Java', 'Central Java', 'Sumatra']
+
+  - name: stg_retail__products
+    description: SKUs with cost and list price.
+    columns:
+      - name: sku_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: unit_cost
+        data_tests: [not_null, is_non_negative]
+      - name: list_price
+        data_tests: [not_null, is_non_negative]
+
+  - name: stg_retail__orders
+    description: >
+      Sales order headers, deduplicated to the latest version of each order
+      (the source re-sends an order every time its status changes).
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_retail__customers')
+                field: customer_id
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'returned']
+
+  - name: stg_retail__order_lines
+    description: One row per SKU on an order. Blank discounts are treated as 0.
+    columns:
+      - name: order_line_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_retail__orders')
+                field: order_id
+      - name: sku_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_retail__products')
+                field: sku_id
+      - name: quantity
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 1
+                max_value: 10000
+      - name: discount_pct
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 0
+                max_value: 0.5

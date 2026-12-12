@@ -1,0 +1,401 @@
+customer_id,outlet_name,channel,region,city,created_at
+C00001,Toko Berkah 21,General Trade,Jakarta,Jakarta Selatan,2023-09-18 13:00:00
+C00002,Toko Sentosa 21,General Trade,East Java,Surabaya,2023-03-09 15:00:00
+C00003,Mart Berkah 52,modern trade,Central Java,Semarang,2022-12-16 12:00:00
+C00004,Mart Abadi 96,  Modern Trade ,West Java,Depok,2023-02-17 17:00:00
+C00005,Toko Sumber 15,General Trade,Sumatra,Medan,2023-01-19 10:00:00
+C00006,Toko Abadi 71,General Trade,JAKARTA,Jakarta Utara,2023-09-29 08:00:00
+C00007,Mart Makmur 59,Modern Trade,Central Java,Yogyakarta,2023-05-27 08:00:00
+C00008,Toko Sentosa 20,General Trade,CENTRAL JAVA,Solo,2023-10-31 13:00:00
+C00009,Toko Jaya 47,General Trade,West Java,Bandung,2023-10-15 12:00:00
+C00010,Toko Makmur 17,General Trade,Jakarta,Jakarta Utara,2025-07-16 15:00:00
+C00011,Toko Mitra 86,General Trade,sumatra,Pekanbaru,2024-05-04 13:00:00
+C00012,Toko Sentosa 1,General Trade,Jakarta,Jakarta Selatan,2023-04-15 09:00:00
+C00013,Toko Sejahtera 28,General Trade,Central Java,Semarang,2023-05-17 16:00:00
+C00014,Mart Berkah 55,Modern Trade,Central Java,Semarang,2024-03-11 14:00:00
+C00015,Mart Jaya 32,Modern Trade,SUMATRA,Medan,2024-05-20 11:00:00
+C00016,Shop Jaya 7,E-commerce,Jakarta,Jakarta Barat,2023-01-10 16:00:00
+C00017,Mart Mitra 34,MODERN TRADE,West Java,Bandung,2022-11-29 15:00:00
+C00018,Toko Abadi 28,General Trade,Central Java,Yogyakarta,2023-02-27 08:00:00
+C00019,Toko Makmur 8,General Trade,Jakarta,Jakarta Utara,2024-10-23 16:00:00
+C00020,Toko Sentosa 75,General Trade,East Java,Surabaya,2025-04-01 17:00:00
+C00021,Mart Abadi 59,MODERN TRADE,Jakarta,Jakarta Timur,2023-08-06 13:00:00
+C00022,Shop Sentosa 48,E-commerce,West Java,Bekasi,2024-12-05 12:00:00
+C00023,Toko Jaya 18,General Trade,  East Java ,Surabaya,2023-12-08 12:00:00
+C00024,Toko Sejahtera 33,General Trade,east java,Surabaya,2024-10-23 08:00:00
+C00025,  toko sejahtera 71 ,General Trade,JAKARTA,Jakarta Barat,2023-05-06 14:00:00
+C00026,Toko Makmur 56,General Trade,East Java,Surabaya,2024-09-27 10:00:00
+C00027,Shop Sentosa 86,E-commerce,sumatra,Medan,2023-04-02 09:00:00
+C00028,MART MAKMUR 23,Modern Trade,Sumatra,Pekanbaru,2025-03-06 14:00:00
+C00029,Shop Sejahtera 45,E-commerce,Jakarta,Jakarta Selatan,2023-04-10 12:00:00
+C00030,Shop Mitra 87,E-commerce,Jakarta,Jakarta Selatan,2023-05-17 16:00:00
+C00031,Mart Berkah 94,Modern Trade,Jakarta,Jakarta Timur,2024-01-13 13:00:00
+C00032,Toko Mitra 9,GENERAL TRADE,East Java,Sidoarjo,2023-03-25 13:00:00
+C00033,  Mart Makmur 25 ,Modern Trade,  West Java ,Depok,2024-04-18 14:00:00
+C00034,Toko Abadi 37,  General Trade ,Jakarta,Jakarta Timur,2024-09-26 11:00:00
+C00035,Toko Makmur 85,General Trade,West Java,Depok,2023-11-02 09:00:00
+C00036,Toko Sentosa 19,General Trade,Jakarta,Jakarta Barat,2023-04-11 08:00:00
+C00037,Mart Sejahtera 52,Modern Trade,Sumatra,Pekanbaru,2024-04-17 11:00:00
+C00038,Toko Sejahtera 7,General Trade,Central Java,Semarang,2023-04-08 16:00:00
+C00039,  Mart Sejahtera 79 ,MODERN TRADE,Sumatra,Pekanbaru,2024-06-19 16:00:00
+C00040,Toko Abadi 99,General Trade,Jakarta,Jakarta Utara,2024-06-16 16:00:00
+C00041,Mart Jaya 18,Modern Trade,East Java,Surabaya,2023-06-13 10:00:00
+C00042,Mart Sumber 27,  Modern Trade ,Jakarta,Jakarta Utara,2023-09-28 14:00:00
+C00043,Toko Abadi 97,General Trade,Jakarta,Jakarta Utara,2025-04-04 14:00:00
+C00044,Toko Sejahtera 4,General Trade,  East Java ,Surabaya,2023-05-13 14:00:00
+C00045,Shop Sumber 51,E-commerce,Jakarta,Jakarta Utara,2025-07-27 17:00:00
+C00046,Mart Berkah 28,  Modern Trade ,Jakarta,Jakarta Utara,2023-05-05 15:00:00
+C00047,Mart Sumber 96,Modern Trade,Central Java,Solo,2023-01-14 16:00:00
+C00048,shop sumber 80,E-commerce,Jakarta,Jakarta Selatan,2023-03-26 10:00:00
+C00049,  Toko Jaya 21 ,GENERAL TRADE,West Java,Bogor,2023-03-07 12:00:00
+C00050,Mart Sentosa 14,Modern Trade,West Java,Bekasi,2024-04-11 12:00:00
+C00051,Toko Jaya 65,GENERAL TRADE,Central Java,Solo,2024-03-13 13:00:00
+C00052,toko makmur 56,General Trade,West Java,Bogor,2024-09-19 10:00:00
+C00053,Toko Berkah 32,General Trade,west java,Depok,2024-01-09 09:00:00
+C00054,Mart Berkah 24,Modern Trade,West Java,Depok,2023-10-20 15:00:00
+C00055,Shop Sentosa 11,E-commerce,Sumatra,Pekanbaru,2023-12-09 11:00:00
+C00056,TOKO SUMBER 12,General Trade,  East Java ,Sidoarjo,2023-09-14 12:00:00
+C00057,Toko Berkah 46,  General Trade ,East Java,Malang,2023-06-30 15:00:00
+C00058,Mart Abadi 93,Modern Trade,Jakarta,Jakarta Barat,2024-06-01 17:00:00
+C00059,Mart Abadi 2,Modern Trade,Jakarta,Jakarta Barat,2023-07-12 16:00:00
+C00060,  Mart Abadi 61 ,Modern Trade,East Java,Malang,2022-12-04 15:00:00
+C00061,Toko Sumber 20,General Trade,Jakarta,Jakarta Selatan,2023-01-09 10:00:00
+C00062,Toko Sejahtera 39,General Trade,WEST JAVA,Bekasi,2023-07-26 17:00:00
+C00063,Toko Jaya 21,General Trade,  Sumatra ,Medan,2023-05-07 11:00:00
+C00064,Shop Sentosa 34,E-commerce,East Java,Sidoarjo,2023-01-07 17:00:00
+C00065,  Mart Abadi 77 ,MODERN TRADE,Sumatra,Medan,2023-03-05 17:00:00
+C00066,shop sejahtera 57,E-commerce,Jakarta,Jakarta Utara,2023-10-25 09:00:00
+C00067,Mart Sumber 98,Modern Trade,east java,Surabaya,2025-05-24 12:00:00
+C00068,Mart Sejahtera 12,Modern Trade,East Java,Malang,2024-01-03 15:00:00
+C00069,Toko Mitra 98,General Trade,Central Java,Solo,2023-10-21 16:00:00
+C00070,Toko Mitra 7,General Trade,Central Java,Semarang,2023-11-28 11:00:00
+C00071,Mart Abadi 57,Modern Trade,West Java,Bandung,2023-12-04 15:00:00
+C00072,Mart Jaya 60,Modern Trade,Jakarta,Jakarta Utara,2025-09-22 09:00:00
+C00073,Toko Sejahtera 32,General Trade,Jakarta,Jakarta Timur,2023-10-11 15:00:00
+C00074,  Shop Mitra 44 ,E-commerce,West Java,Bekasi,2023-05-15 16:00:00
+C00075,Toko Berkah 71,  General Trade ,East Java,Surabaya,2023-10-12 16:00:00
+C00076,Toko Mitra 6,General Trade,sumatra,Medan,2023-04-17 13:00:00
+C00077,Toko Berkah 13,General Trade,West Java,Bekasi,2022-12-19 15:00:00
+C00078,Shop Mitra 41,E-commerce,Jakarta,Jakarta Timur,2024-11-02 15:00:00
+C00079,Shop Sumber 38,E-COMMERCE,West Java,Bogor,2022-12-24 13:00:00
+C00080,Mart Mitra 80,Modern Trade,West Java,Bekasi,2023-01-12 11:00:00
+C00081,MART SEJAHTERA 37,Modern Trade,EAST JAVA,Malang,2022-12-03 16:00:00
+C00082,Shop Sejahtera 39,  E-commerce ,East Java,Sidoarjo,2024-04-11 11:00:00
+C00083,Mart Mitra 36,Modern Trade,Jakarta,Jakarta Timur,2024-09-21 08:00:00
+C00084,toko sentosa 78,  General Trade ,Jakarta,Jakarta Utara,2025-01-12 13:00:00
+C00085,Toko Jaya 81,general trade,Central Java,Yogyakarta,2023-02-16 08:00:00
+C00086,Shop Mitra 23,E-commerce,East Java,Surabaya,2023-06-18 11:00:00
+C00087,Toko Sejahtera 38,General Trade,West Java,Bogor,2023-05-02 13:00:00
+C00088,Toko Berkah 12,  General Trade ,Central Java,Yogyakarta,2023-08-07 14:00:00
+C00089,Shop Sentosa 61,E-commerce,EAST JAVA,Sidoarjo,2023-01-29 08:00:00
+C00090,Shop Mitra 15,E-commerce,  east java ,Malang,2023-06-02 10:00:00
+C00091,Toko Mitra 84,General Trade,WEST JAVA,Depok,2024-05-19 09:00:00
+C00092,mart sentosa 47,MODERN TRADE,Jakarta,Jakarta Timur,2023-09-11 09:00:00
+C00093,Toko Jaya 59,General Trade,East Java,Surabaya,2023-03-20 09:00:00
+C00094,MART SENTOSA 9,  Modern Trade ,Jakarta,Jakarta Timur,2023-02-09 16:00:00
+C00095,Toko Abadi 19,GENERAL TRADE,WEST JAVA,Bekasi,2024-01-12 10:00:00
+C00096,Toko Berkah 3,General Trade,JAKARTA,Jakarta Timur,2023-04-20 10:00:00
+C00097,Toko Jaya 58,General Trade,jakarta,Jakarta Selatan,2024-07-16 16:00:00
+C00098,Toko Sumber 8,General Trade,Sumatra,Pekanbaru,2023-09-22 15:00:00
+C00099,MART MAKMUR 36,Modern Trade,Jakarta,Jakarta Selatan,2023-02-23 17:00:00
+C00100,Mart Mitra 13,Modern Trade,Sumatra,Pekanbaru,2023-10-29 09:00:00
+C00101,Toko Mitra 44,General Trade,  East Java ,Surabaya,2024-12-17 15:00:00
+C00102,Toko Sejahtera 9,General Trade,Jakarta,Jakarta Timur,2023-02-25 09:00:00
+C00103,Toko Mitra 93,General Trade,West Java,Bogor,2023-08-17 08:00:00
+C00104,Toko Berkah 15,General Trade,East Java,Surabaya,2023-07-05 12:00:00
+C00105,toko sumber 78,General Trade,Sumatra,Pekanbaru,2024-02-24 12:00:00
+C00106,Mart Mitra 9,Modern Trade,Sumatra,Palembang,2024-11-18 10:00:00
+C00107,Toko Jaya 7,General Trade,west java,Bekasi,2024-05-13 10:00:00
+C00108,Toko Abadi 28,General Trade,Jakarta,Jakarta Utara,2023-09-09 16:00:00
+C00109,Toko Sentosa 51,General Trade,East Java,Malang,2023-06-06 17:00:00
+C00110,mart sentosa 65,Modern Trade,East Java,Surabaya,2023-11-20 16:00:00
+C00111,Toko Makmur 80,General Trade,West Java,Bandung,2025-06-06 15:00:00
+C00112,Toko Makmur 10,General Trade,West Java,Bogor,2023-04-10 16:00:00
+C00113,toko makmur 31,GENERAL TRADE,CENTRAL JAVA,Solo,2024-09-06 09:00:00
+C00114,Mart Sejahtera 60,Modern Trade,CENTRAL JAVA,Yogyakarta,2025-04-25 17:00:00
+C00115,Shop Makmur 57,E-commerce,West Java,Bogor,2024-02-10 09:00:00
+C00116,  Toko Sejahtera 5 ,General Trade,East Java,Malang,2023-06-07 08:00:00
+C00117,Toko Sejahtera 75,General Trade,Sumatra,Medan,2023-10-30 16:00:00
+C00118,Toko Berkah 92,GENERAL TRADE,West Java,Bandung,2024-08-26 09:00:00
+C00119,Toko Berkah 48,General Trade,WEST JAVA,Depok,2024-01-25 12:00:00
+C00120,Mart Mitra 37,Modern Trade,Jakarta,Jakarta Timur,2023-01-21 12:00:00
+C00121,MART BERKAH 40,Modern Trade,Central Java,Solo,2024-03-15 14:00:00
+C00122,toko jaya 83,General Trade,west java,Bogor,2024-03-21 14:00:00
+C00123,Shop Sentosa 18,E-commerce,Sumatra,Palembang,2023-10-14 10:00:00
+C00124,Mart Makmur 93,Modern Trade,Jakarta,Jakarta Utara,2023-03-15 15:00:00
+C00125,mart sejahtera 30,Modern Trade,Sumatra,Pekanbaru,2024-06-12 16:00:00
+C00126,Toko Mitra 21,General Trade,West Java,Bogor,2023-10-27 11:00:00
+C00127,Toko Jaya 37,General Trade,East Java,Malang,2023-01-26 09:00:00
+C00128,Mart Sejahtera 45,Modern Trade,Jakarta,Jakarta Utara,2025-01-26 08:00:00
+C00129,toko jaya 92,General Trade,West Java,Bandung,2022-12-14 13:00:00
+C00130,  Toko Sejahtera 58 ,General Trade,Central Java,Yogyakarta,2024-06-24 17:00:00
+C00131,Toko Sentosa 39,General Trade,East Java,Sidoarjo,2024-07-14 09:00:00
+C00132,Toko Sumber 81,GENERAL TRADE,  West Java ,Bandung,2023-10-24 16:00:00
+C00133,Mart Jaya 68,Modern Trade,  Jakarta ,Jakarta Timur,2023-08-21 13:00:00
+C00134,Mart Sumber 82,Modern Trade,Sumatra,Pekanbaru,2024-11-23 14:00:00
+C00135,Toko Berkah 70,General Trade,Central Java,Yogyakarta,2023-02-14 13:00:00
+C00136,Toko Jaya 92,  General Trade ,West Java,Depok,2024-08-27 15:00:00
+C00137,Mart Sentosa 37,Modern Trade,Central Java,Solo,2024-06-17 13:00:00
+C00138,Toko Mitra 44,general trade,West Java,Depok,2024-12-29 10:00:00
+C00139,Toko Makmur 70,General Trade,West Java,Bandung,2023-01-12 12:00:00
+C00140,Mart Sejahtera 6,Modern Trade,jakarta,Jakarta Utara,2023-09-11 13:00:00
+C00141,Mart Berkah 66,Modern Trade,Central Java,Semarang,2024-02-19 10:00:00
+C00142,  Toko Sumber 78 ,GENERAL TRADE,jakarta,Jakarta Timur,2025-04-20 10:00:00
+C00143,Mart Jaya 4,Modern Trade,West Java,Depok,2023-05-17 10:00:00
+C00144,TOKO ABADI 89,General Trade,Jakarta,Jakarta Timur,2023-04-05 15:00:00
+C00145,  Shop Berkah 86 ,E-commerce,Sumatra,Palembang,2024-08-26 13:00:00
+C00146,TOKO MAKMUR 47,General Trade,Jakarta,Jakarta Barat,2025-03-01 16:00:00
+C00147,Toko Makmur 79,General Trade,West Java,Bogor,2025-08-05 09:00:00
+C00148,Toko Jaya 17,General Trade,West Java,Depok,2024-09-12 13:00:00
+C00149,Toko Sumber 16,General Trade,West Java,Bekasi,2023-02-11 16:00:00
+C00150,Shop Abadi 11,E-commerce,EAST JAVA,Malang,2023-11-09 12:00:00
+C00151,Toko Makmur 85,General Trade,Jakarta,Jakarta Barat,2023-12-31 17:00:00
+C00152,Mart Abadi 84,  Modern Trade ,West Java,Bandung,2025-04-18 11:00:00
+C00153,Toko Sentosa 88,General Trade,West Java,Bogor,2023-06-01 14:00:00
+C00154,Mart Berkah 92,Modern Trade,WEST JAVA,Depok,2024-01-22 13:00:00
+C00155,Toko Sumber 38,General Trade,West Java,Bogor,2023-02-18 14:00:00
+C00156,Shop Sentosa 98,E-commerce,Sumatra,Palembang,2024-05-13 10:00:00
+C00157,Mart Sejahtera 31,Modern Trade,JAKARTA,Jakarta Selatan,2023-08-04 11:00:00
+C00158,Toko Sumber 14,general trade,EAST JAVA,Sidoarjo,2023-05-21 14:00:00
+C00159,Toko Sentosa 47,General Trade,West Java,Bandung,2023-12-22 16:00:00
+C00160,Mart Berkah 44,Modern Trade,west java,Bandung,2023-01-23 16:00:00
+C00161,  Toko Sejahtera 20 ,General Trade,Jakarta,Jakarta Barat,2024-08-17 17:00:00
+C00162,Toko Sejahtera 91,General Trade,East Java,Malang,2023-10-30 17:00:00
+C00163,Toko Sumber 77,General Trade,East Java,Malang,2024-08-08 15:00:00
+C00164,  toko makmur 68 ,General Trade,East Java,Surabaya,2024-01-01 17:00:00
+C00165,Mart Mitra 20,Modern Trade,Jakarta,Jakarta Selatan,2023-09-09 14:00:00
+C00166,Toko Sentosa 72,General Trade,Sumatra,Pekanbaru,2024-04-27 13:00:00
+C00167,Toko Abadi 79,General Trade,East Java,Sidoarjo,2024-08-17 15:00:00
+C00168,Toko Sejahtera 41,General Trade,Jakarta,Jakarta Timur,2024-04-26 15:00:00
+C00169,Toko Makmur 38,General Trade,West Java,Depok,2025-05-04 08:00:00
+C00170,TOKO ABADI 72,General Trade,West Java,Bogor,2023-04-05 12:00:00
+C00171,Toko Mitra 43,general trade,Jakarta,Jakarta Barat,2022-12-28 15:00:00
+C00172,Toko Abadi 42,General Trade,Central Java,Solo,2024-06-20 12:00:00
+C00173,Shop Makmur 5,E-commerce,West Java,Bandung,2023-03-11 14:00:00
+C00174,Shop Jaya 43,E-commerce,Central Java,Solo,2022-12-03 12:00:00
+C00175,SHOP SENTOSA 15,E-commerce,Sumatra,Medan,2023-09-29 13:00:00
+C00176,Toko Sentosa 23,General Trade,JAKARTA,Jakarta Timur,2023-12-20 17:00:00
+C00177,Toko Sumber 34,General Trade,Jakarta,Jakarta Barat,2025-03-19 14:00:00
+C00178,Mart Sentosa 8,Modern Trade,JAKARTA,Jakarta Selatan,2023-07-11 09:00:00
+C00179,Toko Abadi 48,General Trade,Sumatra,Pekanbaru,2024-04-11 17:00:00
+C00180,Toko Sentosa 98,General Trade,West Java,Depok,2024-08-15 11:00:00
+C00181,Mart Sumber 71,  modern trade ,West Java,Bogor,2023-12-17 16:00:00
+C00182,toko sejahtera 8,General Trade,WEST JAVA,Bekasi,2023-10-16 15:00:00
+C00183,Toko Sumber 96,General Trade,West Java,Bogor,2023-08-06 11:00:00
+C00184,Shop Sejahtera 5,E-commerce,Jakarta,Jakarta Selatan,2023-01-06 12:00:00
+C00185,Shop Mitra 58,E-commerce,Sumatra,Pekanbaru,2023-07-22 14:00:00
+C00186,Mart Mitra 68,modern trade,WEST JAVA,Bogor,2025-09-26 10:00:00
+C00187,Toko Mitra 30,General Trade,Sumatra,Palembang,2023-11-30 11:00:00
+C00188,Mart Sumber 31,Modern Trade,Central Java,Semarang,2024-03-12 11:00:00
+C00189,Mart Sejahtera 30,Modern Trade,East Java,Surabaya,2022-12-23 16:00:00
+C00190,Toko Berkah 31,General Trade,Central Java,Yogyakarta,2023-12-28 12:00:00
+C00191,Toko Sejahtera 7,General Trade,West Java,Bekasi,2023-08-29 13:00:00
+C00192,Mart Sentosa 29,Modern Trade,Jakarta,Jakarta Utara,2023-11-24 12:00:00
+C00193,SHOP MAKMUR 50,e-commerce,Jakarta,Jakarta Utara,2023-12-11 11:00:00
+C00194,TOKO SUMBER 35,General Trade,CENTRAL JAVA,Semarang,2024-09-20 14:00:00
+C00195,Toko Berkah 39,General Trade,Jakarta,Jakarta Barat,2024-11-17 08:00:00
+C00196,Shop Sentosa 51,  E-commerce ,East Java,Malang,2024-04-16 11:00:00
+C00197,Mart Sejahtera 60,MODERN TRADE,  West Java ,Bogor,2023-07-11 09:00:00
+C00198,Toko Sentosa 95,General Trade,west java,Bekasi,2023-08-19 10:00:00
+C00199,Toko Sejahtera 71,general trade,  Jakarta ,Jakarta Barat,2024-09-25 13:00:00
+C00200,toko berkah 22,General Trade,East Java,Malang,2024-05-25 10:00:00
+C00201,Toko Jaya 86,General Trade,West Java,Bandung,2024-10-03 08:00:00
+C00202,mart berkah 8,Modern Trade,Jakarta,Jakarta Barat,2023-10-29 17:00:00
+C00203,Mart Mitra 23,Modern Trade,West Java,Bogor,2024-08-29 09:00:00
+C00204,Toko Mitra 11,General Trade,East Java,Malang,2023-05-09 13:00:00
+C00205,Toko Sumber 12,General Trade,East Java,Malang,2024-10-16 14:00:00
+C00206,Toko Berkah 73,  General Trade ,East Java,Surabaya,2023-09-03 09:00:00
+C00207,Shop Sumber 23,  E-commerce ,Sumatra,Pekanbaru,2025-01-06 13:00:00
+C00208,Shop Makmur 89,E-commerce,Central Java,Yogyakarta,2023-06-22 09:00:00
+C00209,mart mitra 42,Modern Trade,Jakarta,Jakarta Selatan,2024-07-05 08:00:00
+C00210,Toko Mitra 11,General Trade,Jakarta,Jakarta Utara,2024-03-31 17:00:00
+C00211,Toko Jaya 12,GENERAL TRADE,jakarta,Jakarta Barat,2023-06-11 08:00:00
+C00212,Mart Mitra 14,  Modern Trade ,jakarta,Jakarta Selatan,2023-09-15 08:00:00
+C00213,Mart Jaya 93,Modern Trade,Central Java,Solo,2023-08-19 16:00:00
+C00214,Mart Makmur 56,Modern Trade,Jakarta,Jakarta Timur,2023-02-21 12:00:00
+C00215,Toko Sentosa 59,General Trade,Sumatra,Pekanbaru,2024-01-10 09:00:00
+C00216,Mart Makmur 39,Modern Trade,Central Java,Solo,2024-09-01 13:00:00
+C00217,Shop Sejahtera 74,E-commerce,  Jakarta ,Jakarta Utara,2023-05-25 11:00:00
+C00218,Toko Sumber 94,General Trade,West Java,Bekasi,2023-12-01 15:00:00
+C00219,Toko Mitra 87,General Trade,Central Java,Semarang,2024-08-07 15:00:00
+C00220,Toko Sejahtera 75,general trade,Jakarta,Jakarta Utara,2023-01-09 14:00:00
+C00221,Toko Jaya 14,General Trade,West Java,Bandung,2023-07-11 11:00:00
+C00222,Shop Mitra 14,E-commerce,Jakarta,Jakarta Utara,2023-06-22 08:00:00
+C00223,Toko Makmur 45,General Trade,West Java,Bekasi,2023-08-03 08:00:00
+C00224,MART SENTOSA 67,Modern Trade,Jakarta,Jakarta Barat,2023-06-30 15:00:00
+C00225,Mart Jaya 3,Modern Trade,West Java,Bandung,2024-08-25 13:00:00
+C00226,Mart Sejahtera 30,modern trade,West Java,Bekasi,2023-08-29 14:00:00
+C00227,  Toko Sumber 91 ,General Trade,West Java,Bekasi,2023-08-31 11:00:00
+C00228,Toko Berkah 42,general trade,Jakarta,Jakarta Selatan,2023-11-24 11:00:00
+C00229,Toko Jaya 45,General Trade,WEST JAVA,Bogor,2024-01-26 13:00:00
+C00230,Shop Makmur 41,E-commerce,  East Java ,Malang,2024-01-07 09:00:00
+C00231,TOKO MITRA 55,GENERAL TRADE,Jakarta,Jakarta Utara,2023-02-16 10:00:00
+C00232,Toko Makmur 24,General Trade,Sumatra,Medan,2023-10-16 13:00:00
+C00233,MART SEJAHTERA 53,Modern Trade,  Sumatra ,Palembang,2024-09-01 15:00:00
+C00234,Toko Sumber 36,  General Trade ,Jakarta,Jakarta Selatan,2023-04-09 11:00:00
+C00235,Toko Jaya 35,General Trade,east java,Malang,2023-02-01 16:00:00
+C00236,Toko Jaya 95,General Trade,Jakarta,Jakarta Utara,2025-09-07 11:00:00
+C00237,Toko Berkah 91,General Trade,west java,Bandung,2023-04-19 17:00:00
+C00238,Toko Makmur 42,General Trade,central java,Semarang,2023-11-20 12:00:00
+C00239,Toko Mitra 8,General Trade,  Sumatra ,Pekanbaru,2023-02-15 12:00:00
+C00240,toko mitra 63,General Trade,JAKARTA,Jakarta Timur,2024-06-27 10:00:00
+C00241,TOKO BERKAH 59,general trade,West Java,Bandung,2024-06-13 15:00:00
+C00242,Shop Mitra 28,E-commerce,West Java,Bogor,2024-08-07 14:00:00
+C00243,Toko Berkah 88,  General Trade ,Jakarta,Jakarta Barat,2023-10-13 08:00:00
+C00244,Mart Makmur 7,Modern Trade,JAKARTA,Jakarta Timur,2023-07-20 14:00:00
+C00245,toko sejahtera 10,general trade,West Java,Bandung,2022-11-28 10:00:00
+C00246,Toko Mitra 89,General Trade,Jakarta,Jakarta Timur,2025-08-30 10:00:00
+C00247,Shop Makmur 83,E-commerce,  Jakarta ,Jakarta Timur,2023-02-16 10:00:00
+C00248,Toko Makmur 53,General Trade,Jakarta,Jakarta Timur,2024-02-10 17:00:00
+C00249,TOKO MITRA 41,General Trade,Jakarta,Jakarta Selatan,2023-07-29 10:00:00
+C00250,toko sumber 85,General Trade,East Java,Sidoarjo,2024-07-17 12:00:00
+C00251,Toko Sentosa 64,General Trade,west java,Bandung,2024-08-04 14:00:00
+C00252,Shop Makmur 50,E-commerce,West Java,Bandung,2025-03-15 17:00:00
+C00253,Mart Abadi 28,Modern Trade,sumatra,Medan,2023-01-05 08:00:00
+C00254,Toko Makmur 36,General Trade,  Central Java ,Solo,2023-01-14 09:00:00
+C00255,mart jaya 40,Modern Trade,Central Java,Yogyakarta,2024-01-04 14:00:00
+C00256,Toko Abadi 86,General Trade,Sumatra,Medan,2024-01-24 10:00:00
+C00257,Mart Abadi 94,Modern Trade,West Java,Bogor,2023-02-10 09:00:00
+C00258,Mart Makmur 48,Modern Trade,West Java,Bogor,2024-11-02 10:00:00
+C00259,Toko Sumber 32,General Trade,  East Java ,Surabaya,2022-11-29 08:00:00
+C00260,  Mart Berkah 35 ,Modern Trade,WEST JAVA,Depok,2023-04-27 09:00:00
+C00261,Toko Mitra 9,General Trade,Jakarta,Jakarta Barat,2025-07-29 15:00:00
+C00262,TOKO SENTOSA 60,General Trade,West Java,Bogor,2023-06-03 13:00:00
+C00263,mart sumber 30,Modern Trade,Jakarta,Jakarta Barat,2025-03-12 16:00:00
+C00264,TOKO ABADI 14,General Trade,Sumatra,Medan,2023-07-23 11:00:00
+C00265,Toko Sentosa 67,General Trade,JAKARTA,Jakarta Barat,2023-01-20 14:00:00
+C00266,  Toko Mitra 10 ,General Trade,Jakarta,Jakarta Selatan,2024-02-19 17:00:00
+C00267,Shop Mitra 90,e-commerce,  Jakarta ,Jakarta Timur,2025-02-26 13:00:00
+C00268,Mart Sejahtera 41,Modern Trade,Jakarta,Jakarta Selatan,2023-03-05 14:00:00
+C00269,Mart Makmur 88,  Modern Trade ,West Java,Depok,2023-02-05 12:00:00
+C00270,Shop Sumber 87,e-commerce,Jakarta,Jakarta Barat,2023-08-06 12:00:00
+C00271,Mart Makmur 16,Modern Trade,East Java,Surabaya,2023-01-26 08:00:00
+C00272,Mart Jaya 3,MODERN TRADE,East Java,Sidoarjo,2024-01-04 09:00:00
+C00273,mart sumber 22,Modern Trade,Jakarta,Jakarta Timur,2025-04-03 17:00:00
+C00274,Mart Makmur 36,Modern Trade,WEST JAVA,Depok,2023-04-05 12:00:00
+C00275,Mart Sejahtera 8,Modern Trade,East Java,Sidoarjo,2023-08-18 09:00:00
+C00276,Mart Sumber 49,Modern Trade,Sumatra,Pekanbaru,2025-10-05 13:00:00
+C00277,Toko Berkah 77,General Trade,West Java,Bogor,2023-03-14 11:00:00
+C00278,Shop Sentosa 35,E-COMMERCE,West Java,Bekasi,2023-01-25 16:00:00
+C00279,Mart Berkah 76,Modern Trade,Central Java,Semarang,2023-06-12 08:00:00
+C00280,Toko Sejahtera 70,General Trade,jakarta,Jakarta Barat,2024-08-25 12:00:00
+C00281,Toko Makmur 42,General Trade,  Jakarta ,Jakarta Barat,2023-06-28 08:00:00
+C00282,Mart Makmur 94,Modern Trade,West Java,Bandung,2023-06-15 14:00:00
+C00283,Toko Makmur 49,General Trade,East Java,Sidoarjo,2023-04-11 12:00:00
+C00284,TOKO SUMBER 24,general trade,Sumatra,Pekanbaru,2025-10-06 17:00:00
+C00285,SHOP JAYA 31,E-commerce,East Java,Surabaya,2023-02-18 13:00:00
+C00286,Mart Berkah 33,Modern Trade,West Java,Bogor,2024-04-14 09:00:00
+C00287,  Shop Mitra 45 ,E-commerce,West Java,Bekasi,2023-10-19 16:00:00
+C00288,Mart Sumber 38,Modern Trade,East Java,Sidoarjo,2023-09-16 08:00:00
+C00289,Mart Sejahtera 91,Modern Trade,Sumatra,Medan,2025-08-15 08:00:00
+C00290,mart sentosa 53,Modern Trade,West Java,Bandung,2023-03-30 16:00:00
+C00291,  mart sejahtera 20 ,Modern Trade,Jakarta,Jakarta Barat,2023-08-04 08:00:00
+C00292,  Toko Sentosa 22 ,General Trade,East Java,Sidoarjo,2023-01-23 12:00:00
+C00293,Mart Makmur 48,Modern Trade,West Java,Bogor,2023-11-30 14:00:00
+C00294,Toko Makmur 97,General Trade,West Java,Bekasi,2023-12-17 09:00:00
+C00295,Mart Mitra 67,Modern Trade,Sumatra,Pekanbaru,2023-01-01 14:00:00
+C00296,Shop Makmur 16,E-commerce,Jakarta,Jakarta Utara,2024-05-06 15:00:00
+C00297,Toko Jaya 12,General Trade,West Java,Bekasi,2023-05-03 14:00:00
+C00298,Toko Mitra 15,GENERAL TRADE,West Java,Bandung,2024-02-06 14:00:00
+C00299,Shop Jaya 37,E-commerce,Sumatra,Medan,2023-12-15 16:00:00
+C00300,mart mitra 5,Modern Trade,WEST JAVA,Bekasi,2023-02-20 14:00:00
+C00301,Shop Abadi 40,E-commerce,  EAST JAVA ,Malang,2022-12-09 12:00:00
+C00302,Mart Jaya 25,Modern Trade,Central Java,Solo,2023-08-22 15:00:00
+C00303,Toko Mitra 18,General Trade,central java,Yogyakarta,2023-01-04 16:00:00
+C00304,  Mart Sejahtera 65 ,Modern Trade,Sumatra,Pekanbaru,2023-07-17 14:00:00
+C00305,Mart Berkah 45,Modern Trade,West Java,Depok,2024-11-19 10:00:00
+C00306,Toko Sentosa 29,GENERAL TRADE,Jakarta,Jakarta Selatan,2023-03-04 11:00:00
+C00307,Toko Makmur 77,General Trade,Jakarta,Jakarta Selatan,2023-02-13 08:00:00
+C00308,Toko Mitra 45,General Trade,East Java,Sidoarjo,2023-08-27 15:00:00
+C00309,Toko Berkah 72,General Trade,Central Java,Solo,2022-12-02 17:00:00
+C00310,Toko Abadi 84,general trade,  West Java ,Bogor,2024-11-05 12:00:00
+C00311,Toko Sumber 84,General Trade,Jakarta,Jakarta Utara,2024-04-01 15:00:00
+C00312,Toko Sejahtera 86,General Trade,West Java,Bekasi,2024-02-20 13:00:00
+C00313,Mart Abadi 93,Modern Trade,central java,Semarang,2023-10-01 16:00:00
+C00314,MART ABADI 54,Modern Trade,West Java,Bandung,2023-04-11 13:00:00
+C00315,Shop Jaya 61,E-commerce,Jakarta,Jakarta Selatan,2024-01-01 11:00:00
+C00316,SHOP SENTOSA 44,E-commerce,Jakarta,Jakarta Selatan,2023-02-24 14:00:00
+C00317,mart sejahtera 36,MODERN TRADE,East Java,Surabaya,2022-12-31 11:00:00
+C00318,Mart Mitra 52,MODERN TRADE,West Java,Bandung,2023-09-03 14:00:00
+C00319,SHOP SENTOSA 3,  E-commerce ,East Java,Surabaya,2024-06-21 08:00:00
+C00320,Mart Abadi 22,Modern Trade,West Java,Bekasi,2023-10-27 09:00:00
+C00321,toko makmur 44,General Trade,East Java,Sidoarjo,2023-09-03 15:00:00
+C00322,Mart Makmur 28,Modern Trade,sumatra,Palembang,2023-04-11 08:00:00
+C00323,TOKO SUMBER 77,General Trade,East Java,Surabaya,2024-02-22 08:00:00
+C00324,Mart Makmur 27,Modern Trade,West Java,Depok,2023-04-30 08:00:00
+C00325,Toko Jaya 37,General Trade,Jakarta,Jakarta Barat,2025-01-05 09:00:00
+C00326,Shop Mitra 38,e-commerce,central java,Yogyakarta,2023-07-10 10:00:00
+C00327,mart jaya 15,Modern Trade,SUMATRA,Palembang,2022-12-05 17:00:00
+C00328,shop sejahtera 38,E-commerce,Jakarta,Jakarta Selatan,2024-02-26 12:00:00
+C00329,Toko Jaya 13,General Trade,CENTRAL JAVA,Solo,2023-06-09 08:00:00
+C00330,Shop Berkah 24,E-commerce,Sumatra,Palembang,2023-01-20 09:00:00
+C00331,Shop Makmur 90,e-commerce,Central Java,Yogyakarta,2023-03-06 08:00:00
+C00332,toko makmur 62,  General Trade ,East Java,Malang,2024-11-07 15:00:00
+C00333,Toko Sentosa 86,general trade,East Java,Surabaya,2024-03-29 13:00:00
+C00334,Toko Mitra 20,General Trade,West Java,Bekasi,2024-03-15 16:00:00
+C00335,Shop Jaya 97,E-commerce,West Java,Depok,2024-11-17 15:00:00
+C00336,toko sejahtera 57,General Trade,west java,Depok,2023-04-18 17:00:00
+C00337,  TOKO MITRA 53 ,General Trade,Jakarta,Jakarta Utara,2022-12-08 08:00:00
+C00338,Toko Berkah 47,general trade,Jakarta,Jakarta Barat,2023-09-20 08:00:00
+C00339,Toko Sentosa 1,General Trade,East Java,Malang,2023-02-02 13:00:00
+C00340,Toko Makmur 64,  General Trade ,West Java,Bogor,2022-12-24 10:00:00
+C00341,Mart Mitra 28,Modern Trade,JAKARTA,Jakarta Barat,2025-03-07 15:00:00
+C00342,Shop Jaya 99,E-commerce,central java,Semarang,2024-10-01 15:00:00
+C00343,Toko Mitra 75,General Trade,Sumatra,Medan,2022-12-25 15:00:00
+C00344,Toko Sentosa 36,General Trade,West Java,Depok,2024-01-24 14:00:00
+C00345,Toko Berkah 92,General Trade,  EAST JAVA ,Sidoarjo,2024-10-09 16:00:00
+C00346,Shop Makmur 65,  E-commerce ,Jakarta,Jakarta Timur,2023-02-13 16:00:00
+C00347,toko abadi 55,General Trade,West Java,Depok,2024-12-27 08:00:00
+C00348,Shop Makmur 8,  E-commerce ,Jakarta,Jakarta Barat,2024-04-04 12:00:00
+C00349,TOKO SENTOSA 66,General Trade,West Java,Bekasi,2023-12-14 12:00:00
+C00350,Shop Abadi 26,E-commerce,West Java,Bogor,2022-12-28 17:00:00
+C00351,Toko Sentosa 93,general trade,East Java,Malang,2023-12-02 11:00:00
+C00352,Toko Sumber 55,General Trade,Jakarta,Jakarta Barat,2023-02-05 12:00:00
+C00353,Toko Sumber 20,General Trade,  Jakarta ,Jakarta Timur,2025-03-23 13:00:00
+C00354,Toko Berkah 10,General Trade,central java,Solo,2023-12-24 13:00:00
+C00355,toko jaya 45,GENERAL TRADE,Central Java,Semarang,2023-11-24 11:00:00
+C00356,Shop Sumber 15,E-commerce,Jakarta,Jakarta Utara,2024-09-12 13:00:00
+C00357,Toko Jaya 50,General Trade,East Java,Surabaya,2023-06-14 12:00:00
+C00358,TOKO SEJAHTERA 6,General Trade,Central Java,Solo,2023-10-31 12:00:00
+C00359,Shop Sumber 81,E-commerce,Sumatra,Medan,2024-07-10 09:00:00
+C00360,Mart Mitra 83,Modern Trade,East Java,Surabaya,2024-09-19 09:00:00
+C00361,Mart Abadi 72,Modern Trade,West Java,Bandung,2023-03-13 09:00:00
+C00362,TOKO JAYA 69,General Trade,West Java,Depok,2022-12-07 08:00:00
+C00363,Toko Jaya 38,general trade,East Java,Sidoarjo,2023-07-10 12:00:00
+C00364,Toko Makmur 96,General Trade,WEST JAVA,Bandung,2023-11-21 14:00:00
+C00365,toko sumber 71,General Trade,Sumatra,Pekanbaru,2025-05-11 16:00:00
+C00366,Toko Berkah 28,GENERAL TRADE,jakarta,Jakarta Barat,2025-01-14 14:00:00
+C00367,Mart Sumber 97,Modern Trade,Jakarta,Jakarta Selatan,2024-08-12 16:00:00
+C00368,Mart Berkah 46,Modern Trade,Jakarta,Jakarta Selatan,2023-12-31 10:00:00
+C00369,Mart Abadi 89,Modern Trade,Jakarta,Jakarta Barat,2023-09-16 17:00:00
+C00370,Mart Sentosa 92,Modern Trade,Sumatra,Medan,2023-04-25 14:00:00
+C00371,Toko Abadi 63,General Trade,West Java,Depok,2023-07-11 16:00:00
+C00372,Shop Jaya 94,E-commerce,Central Java,Semarang,2023-03-25 09:00:00
+C00373,Shop Sejahtera 84,E-commerce,Central Java,Semarang,2023-12-06 10:00:00
+C00374,Mart Jaya 51,  Modern Trade ,East Java,Malang,2023-10-25 13:00:00
+C00375,Toko Makmur 58,General Trade,Central Java,Yogyakarta,2024-06-22 10:00:00
+C00376,Mart Sentosa 6,Modern Trade,Jakarta,Jakarta Utara,2023-05-07 11:00:00
+C00377,Mart Jaya 91,Modern Trade,Sumatra,Medan,2024-03-01 16:00:00
+C00378,Mart Berkah 76,Modern Trade,East Java,Sidoarjo,2024-03-06 09:00:00
+C00379,Toko Sejahtera 78,General Trade,  West Java ,Bogor,2023-07-01 08:00:00
+C00380,Mart Berkah 78,Modern Trade,West Java,Bogor,2023-03-19 09:00:00
+C00381,Toko Mitra 3,General Trade,Jakarta,Jakarta Utara,2024-01-08 11:00:00
+C00382,Mart Makmur 67,Modern Trade,  Jakarta ,Jakarta Barat,2023-05-03 14:00:00
+C00383,TOKO SEJAHTERA 22,General Trade,sumatra,Medan,2025-09-25 11:00:00
+C00384,Toko Makmur 93,general trade,Central Java,Semarang,2023-11-02 13:00:00
+C00385,Mart Mitra 20,Modern Trade,West Java,Bandung,2023-11-12 17:00:00
+C00386,Mart Sumber 87,Modern Trade,Jakarta,Jakarta Selatan,2024-03-11 14:00:00
+C00387,Toko Jaya 55,General Trade,West Java,Depok,2023-07-27 10:00:00
+C00388,Mart Sumber 74,Modern Trade,Jakarta,Jakarta Utara,2022-12-01 16:00:00
+C00389,Toko Abadi 69,General Trade,West Java,Bekasi,2024-01-03 14:00:00
+C00390,Toko Sejahtera 23,General Trade,west java,Bekasi,2024-07-23 13:00:00
+C00391,Toko Jaya 96,General Trade,east java,Sidoarjo,2023-02-16 11:00:00
+C00392,Toko Sumber 21,General Trade,West Java,Bogor,2024-01-28 14:00:00
+C00393,Toko Mitra 79,General Trade,West Java,Bandung,2025-03-08 16:00:00
+C00394,Toko Sentosa 79,General Trade,Jakarta,Jakarta Selatan,2023-11-02 10:00:00
+C00395,Shop Berkah 86,  E-commerce ,sumatra,Medan,2024-07-18 14:00:00
+C00396,Mart Berkah 45,Modern Trade,Sumatra,Pekanbaru,2024-09-20 12:00:00
+C00397,  toko berkah 15 ,General Trade,West Java,Bandung,2023-10-27 16:00:00
+C00398,Toko Berkah 59,General Trade,SUMATRA,Pekanbaru,2023-04-24 15:00:00
+C00399,Toko Berkah 53,General Trade,Central Java,Semarang,2023-04-15 13:00:00
+C00400,Toko Berkah 10,General Trade,Jakarta,Jakarta Selatan,2024-06-12 16:00:00

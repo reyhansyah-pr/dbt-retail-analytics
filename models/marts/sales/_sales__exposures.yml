@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: executive_sales_dashboard
+    label: Executive Sales Dashboard (Power BI)
+    type: dashboard
+    maturity: medium
+    description: >
+      Monthly revenue vs. target by region, customer segments and product mix,
+      used by the sales leadership team.
+    depends_on:
+      - ref('fct_sales_monthly_by_region')
+      - ref('dim_customers')
+      - ref('dim_products')
+      - ref('fct_orders')
+    owner:
+      name: Analytics Engineering

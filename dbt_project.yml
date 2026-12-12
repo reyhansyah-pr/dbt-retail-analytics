@@ -1,0 +1,40 @@
+name: retail_analytics
+version: "1.0.0"
+config-version: 2
+profile: retail_analytics
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Orders that changed in the last N days are reprocessed on incremental runs,
+  # so late status updates (cancellations, returns) are picked up.
+  incremental_lookback_days: 3
+
+models:
+  retail_analytics:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: ephemeral
+    marts:
+      +schema: marts
+      +materialized: table
+
+snapshots:
+  retail_analytics:
+    +target_schema: snapshots
+
+data_tests:
+  retail_analytics:
+    +store_failures: false
