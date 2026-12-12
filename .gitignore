@@ -6,3 +6,7 @@ logs/
 *.duckdb.wal
 .user.yml
 __pycache__/
+
+# Power BI Desktop local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

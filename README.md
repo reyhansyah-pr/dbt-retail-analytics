@@ -1,7 +1,10 @@
 # dbt Retail Analytics
 
 A production-style dbt project for an FMCG distributor: raw order-system extracts
-go in, tested and documented sales marts for a Power BI dashboard come out.
+go in, tested and documented sales marts come out, and an executive Power BI
+dashboard sits on top.
+
+![Executive Sales Overview](powerbi/screenshots/executive-overview.jpg)
 
 It runs on your laptop in under 10 seconds with DuckDB, and the same models run
 on **Snowflake** or **BigQuery** by switching the profile.
@@ -21,6 +24,7 @@ on **Snowflake** or **BigQuery** by switching the profile.
 | **Lineage** | Exposure linking the marts to the executive Power BI dashboard |
 | **Portability** | Cross-database macros using `adapter.dispatch` |
 | **CI** | GitHub Actions runs `dbt build` on every pull request |
+| **Power BI** | Star-schema semantic model, 15 DAX measures, 2 report pages, stored as a text-based PBIP project |
 | **Data** | 400 outlets · 18 SKUs · 20k orders · 70k order lines · 2 years |
 
 ## Lineage
@@ -107,6 +111,45 @@ joins, the most common cause of inflated numbers.
 dbt's built-in cross-database macros or small local ones, so the project runs
 offline with nothing to install except dbt.
 
+## Power BI dashboard
+
+The [`powerbi/`](powerbi/) folder holds the report as a **Power BI Project (PBIP)**:
+the semantic model is in TMDL and the report in PBIR, so every measure, relationship
+and visual is plain text that can be reviewed in a pull request like the dbt code.
+
+| Page | What it answers |
+|---|---|
+| **Executive Overview** | Are we on plan? Revenue vs. target by month and region, YoY growth, margin, orders |
+| **Customers & Products** | Who buys and what? Revenue by category and ABC segment, customer activity, top outlets, margin by brand |
+
+![Customers & Products](powerbi/screenshots/customers-products.jpg)
+
+**Semantic model**
+
+- Star schema: `fct_orders`, `fct_order_lines` and `fct_sales_monthly_by_region` around
+  `dim_date`, `dim_customers`, `dim_products` and a shared `dim_region`. All relationships
+  are many-to-one and single-direction.
+- `dim_region` lets one Region slicer filter both actuals (through customers) and
+  targets, which are only set per region.
+- Fact columns are hidden, so report authors use measures instead of summing raw
+  columns. Measures live in a `_Measures` table, grouped into display folders.
+- Every measure filters to completed orders once (`is_recognised_revenue`), matching
+  the dbt definition of revenue.
+- **YoY Growth %** compares the latest year in the current filter with the year
+  before, so "all years" doesn't compare two years against one.
+- Column names match the dbt models one-to-one, so any number traces back to its model.
+
+**Open it**
+
+1. Run `dbt build --profiles-dir .`, then `python scripts/export_for_powerbi.py`.
+   This writes the marts to `powerbi/data/*.parquet` (already included in the repo).
+2. Open `powerbi/RetailSales.pbip` in Power BI Desktop.
+3. If you cloned to a different folder, go to **Transform data > Edit parameters**,
+   point `DataFolder` at your `powerbi/data/` folder, then **Refresh**.
+
+On Snowflake or BigQuery you'd skip the Parquet export and swap each table's source
+for the warehouse connector. The model and report stay the same.
+
 ## Marts
 
 | Model | Grain | Use it for |
@@ -163,7 +206,13 @@ models/
 macros/          cross-database helpers, schema naming
 tests/           singular tests + custom generic tests
 snapshots/       SCD Type 2 product history
-scripts/         synthetic data generator
+scripts/         synthetic data generator + Parquet export for Power BI
+powerbi/
+  RetailSales.pbip             open this in Power BI Desktop
+  RetailSales.SemanticModel/   TMDL: tables, relationships, DAX measures
+  RetailSales.Report/          PBIR: pages and visuals
+  data/                        Parquet exports of the marts
+  screenshots/
 ```
 
 ---

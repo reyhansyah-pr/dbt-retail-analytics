@@ -1,0 +1,100 @@
+/// Calendar table (dbt dim_date) with a month label for charts. Marked as the date table.
+table dim_date
+	dataCategory: Time
+	lineageTag: 1f6bcd3b-e865-5926-b225-2100f96b9546
+
+	column date_day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4d629262-775e-5e24-a822-9c3bfd54b8cf
+		summarizeBy: none
+		sourceColumn: date_day
+		isKey
+
+		annotation SummarizationSetBy = User
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		lineageTag: ac222529-c3f2-5b2d-b519-2db2a9598188
+		summarizeBy: none
+		sourceColumn: year_number
+
+		annotation SummarizationSetBy = User
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: ecf6495b-1ef1-5dab-87ee-95a08b56a3fc
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 695d677e-de4c-5c71-a4b1-e447a67eb4fa
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1f8f8ba4-1523-5e68-bfcb-b81b3d8e2c33
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+	column iso_day_of_week
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e7739d4f-ef0e-5914-b098-be9219a24210
+		summarizeBy: none
+		sourceColumn: iso_day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: faacf77b-f42a-5233-b281-06a9032f0950
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = User
+
+	column month_label
+		dataType: string
+		lineageTag: f7cac931-52bd-53af-8219-f3e0f46202f6
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_sort
+
+		annotation SummarizationSetBy = User
+
+	column month_sort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a663be69-e689-5e1b-b0f6-6cac502be270
+		summarizeBy: none
+		sourceColumn: month_sort
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet")),
+				    AddLabel = Table.AddColumn(Source, "month_label", each Date.ToText([month_start], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+				    AddSort = Table.AddColumn(AddLabel, "month_sort", each [year_number] * 100 + [month_number], Int64.Type)
+				in
+				    AddSort
+
+
+	annotation PBI_ResultType = Table

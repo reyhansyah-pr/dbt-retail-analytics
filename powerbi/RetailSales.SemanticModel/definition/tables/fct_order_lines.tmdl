@@ -1,0 +1,197 @@
+/// One row per order line (dbt mart, incremental).
+table fct_order_lines
+	lineageTag: 5d110e7d-d066-5a1b-b8b2-1a938b11ab2d
+
+	column order_line_id
+		dataType: string
+		isHidden
+		lineageTag: d0d22ade-6ae6-5759-8683-02c24c1e9e55
+		summarizeBy: none
+		sourceColumn: order_line_id
+
+		annotation SummarizationSetBy = User
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 6a335040-7c07-564c-8f9c-d6527f945ece
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 742b13dc-6c30-57a6-b580-aa1cfa8f7e60
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column salesperson_id
+		dataType: string
+		isHidden
+		lineageTag: fc8a44c7-dd75-546b-b84c-2552ff156572
+		summarizeBy: none
+		sourceColumn: salesperson_id
+
+		annotation SummarizationSetBy = User
+
+	column sku_id
+		dataType: string
+		isHidden
+		lineageTag: b7a6e7b4-ccff-5d34-9313-4fb2518f97f2
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = User
+
+	column order_status
+		dataType: string
+		isHidden
+		lineageTag: 57a5807d-422a-5716-ba1d-3342c6665c78
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: f72f1115-d7a0-5d99-9982-e5c979d4e7ac
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+	column order_placed_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: dfb47e24-9595-5b6a-955f-c38b9f6bc2ed
+		summarizeBy: none
+		sourceColumn: order_placed_at
+
+		annotation SummarizationSetBy = User
+
+	column order_updated_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: a2ca9aa8-04d4-563b-9e17-647019c87790
+		summarizeBy: none
+		sourceColumn: order_updated_at
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a96f3a26-2991-5fa3-96a7-567072f141c3
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column unit_price
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 3160b509-7fb8-570a-8590-d5aaee2764f8
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = User
+
+	column discount_pct
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: a03af318-db4b-504b-9cf0-1768fe81a762
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = User
+
+	column unit_cost
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 71e01a55-2e1c-5cb2-94c3-67d0dcf23534
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = User
+
+	column gross_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 4a582bbc-5900-579f-900c-ff3ea7e3e5f8
+		summarizeBy: none
+		sourceColumn: gross_revenue
+
+		annotation SummarizationSetBy = User
+
+	column discount_amount
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 3f743a15-e603-5618-bdd6-befbd4f1d6b2
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = User
+
+	column cost_of_goods
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 24f95772-07b9-5f14-9ff8-18078253c20c
+		summarizeBy: none
+		sourceColumn: cost_of_goods
+
+		annotation SummarizationSetBy = User
+
+	column net_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 8b2e55c9-f183-568f-9de1-9b1ce451dfb8
+		summarizeBy: none
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: f92825f4-23b4-5181-8631-12270c2b8e56
+		summarizeBy: none
+		sourceColumn: gross_margin
+
+		annotation SummarizationSetBy = User
+
+	column is_recognised_revenue
+		dataType: boolean
+		isHidden
+		lineageTag: 124c6426-af12-519e-af69-43151494a06f
+		summarizeBy: none
+		sourceColumn: is_recognised_revenue
+
+		annotation SummarizationSetBy = User
+
+	partition fct_order_lines = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_order_lines.parquet"))
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,24 @@
+/// Region dimension, so one Region slicer filters both actuals (via customers) and targets.
+table dim_region
+	lineageTag: 2d3e5984-1a81-57ff-b9e0-c495bae1f4cc
+
+	column region
+		dataType: string
+		lineageTag: d824eb53-7bce-59d4-bba5-b30b4dc1a9d8
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_customers.parquet")),
+				    Regions = Table.Distinct(Table.SelectColumns(Source, {"region"})),
+				    Sorted = Table.Sort(Regions, {{"region", Order.Ascending}})
+				in
+				    Sorted
+
+
+	annotation PBI_ResultType = Table

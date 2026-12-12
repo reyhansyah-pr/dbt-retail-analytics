@@ -1,0 +1,122 @@
+/// Monthly recognised revenue and target per region (dbt mart, contract enforced).
+table fct_sales_monthly_by_region
+	lineageTag: ab711f5b-ae62-5f99-a3f5-3993b50b8f34
+
+	column sales_month_region_key
+		dataType: string
+		isHidden
+		lineageTag: 8c916fde-999d-568c-891b-3f0581e0e778
+		summarizeBy: none
+		sourceColumn: sales_month_region_key
+
+		annotation SummarizationSetBy = User
+
+	column sales_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: ddfffc0e-4856-5266-a0ef-e2df1e061f53
+		summarizeBy: none
+		sourceColumn: sales_month
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: 7c9866a9-d480-5f96-ba4f-dbafa13257ff
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 081a9255-f1a8-5779-855a-fa44749a7ac5
+		summarizeBy: none
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = User
+
+	column buying_customers
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 42b1b56e-0b77-597f-a3b5-6050a5e829c1
+		summarizeBy: none
+		sourceColumn: buying_customers
+
+		annotation SummarizationSetBy = User
+
+	column net_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: ada66b39-46be-5664-8ba4-9e86449c6ba8
+		summarizeBy: none
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: e83638dd-7323-5ba2-b9c8-4b1b888ecde5
+		summarizeBy: none
+		sourceColumn: gross_margin
+
+		annotation SummarizationSetBy = User
+
+	column target_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: f249926f-82d3-507b-a440-6a52f67ee5c9
+		summarizeBy: none
+		sourceColumn: target_revenue
+
+		annotation SummarizationSetBy = User
+
+	column target_attainment_pct
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 3e6b2b6c-916c-5762-a686-2c757c4e5527
+		summarizeBy: none
+		sourceColumn: target_attainment_pct
+
+		annotation SummarizationSetBy = User
+
+	column net_revenue_prior_year
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: da0b511a-5310-5cd8-a211-faafe0b83a14
+		summarizeBy: none
+		sourceColumn: net_revenue_prior_year
+
+		annotation SummarizationSetBy = User
+
+	column yoy_growth_pct
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 6bce8b06-bfc1-5584-b363-9fe63762ea3c
+		summarizeBy: none
+		sourceColumn: yoy_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	partition fct_sales_monthly_by_region = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_sales_monthly_by_region.parquet"))
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table

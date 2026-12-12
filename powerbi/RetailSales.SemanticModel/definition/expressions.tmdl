@@ -1,0 +1,5 @@
+/// Folder holding the Parquet files exported from dbt (must end with a backslash).
+expression DataFolder = "D:\Project\Claude\Personal Career\portfolio\dbt-retail-analytics\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f88081f7-e80e-535b-9bf1-5abba290b91c
+
+	annotation PBI_ResultType = Text

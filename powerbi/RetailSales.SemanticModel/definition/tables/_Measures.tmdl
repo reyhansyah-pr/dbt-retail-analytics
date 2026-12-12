@@ -1,0 +1,118 @@
+/// All report measures live here, grouped in display folders.
+table _Measures
+	lineageTag: 37ef900a-155f-5396-a1b9-aa70dc7a7778
+
+	/// Revenue after discounts, completed orders only.
+	measure 'Net Revenue' = CALCULATE ( SUM ( fct_orders[net_revenue] ), KEEPFILTERS ( fct_orders[is_recognised_revenue] = TRUE () ) )
+		formatString: Rp #,0
+		displayFolder: Revenue
+		lineageTag: a9fb3a34-817a-5a5f-b7f9-cd6e1be1ec09
+
+	/// Net revenue minus cost of goods, completed orders only.
+	measure 'Gross Margin' = CALCULATE ( SUM ( fct_orders[gross_margin] ), KEEPFILTERS ( fct_orders[is_recognised_revenue] = TRUE () ) )
+		formatString: Rp #,0
+		displayFolder: Revenue
+		lineageTag: 0000e93c-f54e-5306-aa3a-fbb1390c2f4f
+
+	/// Gross margin as a share of net revenue.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Revenue] )
+		formatString: 0.0%
+		displayFolder: Revenue
+		lineageTag: 7ee5f04d-d742-53b5-895c-66943013800b
+
+	/// Completed orders.
+	measure 'Orders' = CALCULATE ( COUNTROWS ( fct_orders ), KEEPFILTERS ( fct_orders[is_recognised_revenue] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: e9fbfff4-a966-5030-8546-3c629d0d9b7f
+
+	/// Net revenue per completed order.
+	measure 'Avg Order Value' = DIVIDE ( [Net Revenue], [Orders] )
+		formatString: Rp #,0
+		displayFolder: Volume
+		lineageTag: 0e247486-9e2a-58e7-82b9-de75665d7a7c
+
+	/// Outlets with at least one completed order.
+	measure 'Buying Customers' = CALCULATE ( DISTINCTCOUNT ( fct_orders[customer_id] ), KEEPFILTERS ( fct_orders[is_recognised_revenue] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 746f303a-5373-58b2-97f9-e87a816983a7
+
+	/// Sales plan. Set per region and month, so it ignores channel and customer filters.
+	measure 'Revenue Target' = SUM ( fct_sales_monthly_by_region[target_revenue] )
+		formatString: Rp #,0
+		displayFolder: Target
+		lineageTag: a495ec9b-480f-5faf-ad11-de0cec3b73e0
+
+	/// Net revenue / target.
+	measure 'Target Attainment %' = DIVIDE ( [Net Revenue], [Revenue Target] )
+		formatString: 0.0%
+		displayFolder: Target
+		lineageTag: 0a5e5a40-1dc3-58dc-85ff-a1b90817b90f
+
+	/// Gap to plan (negative = behind).
+	measure 'Revenue vs Target' = [Net Revenue] - [Revenue Target]
+		formatString: Rp #,0;-Rp #,0
+		displayFolder: Target
+		lineageTag: aa769d7b-c509-5f99-9c5c-3046f07bcf49
+
+	/// Net revenue for the same period last year.
+	measure 'Net Revenue PY' = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+		formatString: Rp #,0
+		displayFolder: Growth
+		lineageTag: 4f98e63b-7fd9-549c-a5a0-8e8373f4868c
+
+	/// Growth of the latest year in the current filter versus the year before. Blank when there is no prior-year data.
+	measure 'YoY Growth %' =
+				VAR LatestYear = MAX ( dim_date[year_number] )
+				VAR Curr = CALCULATE ( [Net Revenue], KEEPFILTERS ( dim_date[year_number] = LatestYear ) )
+				VAR Prior = CALCULATE ( [Net Revenue PY], KEEPFILTERS ( dim_date[year_number] = LatestYear ) )
+				RETURN
+					IF ( NOT ISBLANK ( Prior ), DIVIDE ( Curr - Prior, Prior ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Growth
+		lineageTag: fbff4e7f-0027-5b01-9186-d53bea7de675
+
+	/// Net revenue in billions of rupiah, for tables and axes.
+	measure 'Net Revenue (Rp bn)' = DIVIDE ( [Net Revenue], 1e9 )
+		formatString: #,0.0
+		displayFolder: Display
+		lineageTag: c1d1ceef-65fe-554a-a9af-9f23189a29d6
+
+	/// Net revenue in millions of rupiah, for customer-level tables.
+	measure 'Net Revenue (Rp M)' = DIVIDE ( [Net Revenue], 1e6 )
+		formatString: #,0
+		displayFolder: Display
+		lineageTag: 402bf6cc-6dd8-542b-9582-6fdac7c2237b
+
+	/// Net revenue from order lines; use with product fields.
+	measure 'Product Net Revenue' = CALCULATE ( SUM ( fct_order_lines[net_revenue] ), KEEPFILTERS ( fct_order_lines[is_recognised_revenue] = TRUE () ) )
+		formatString: Rp #,0
+		displayFolder: Product
+		lineageTag: 96cebe9b-7343-5238-9260-ec612fea4321
+
+	/// Gross margin % from order lines; use with product fields.
+	measure 'Product Gross Margin %' = DIVIDE ( CALCULATE ( SUM ( fct_order_lines[gross_margin] ), KEEPFILTERS ( fct_order_lines[is_recognised_revenue] = TRUE () ) ), [Product Net Revenue] )
+		formatString: 0.0%
+		displayFolder: Product
+		lineageTag: fbfc866e-789a-5d2e-a324-82ede740a798
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 5f5316ee-04d7-56c9-9522-e1c2d404d6ca
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table

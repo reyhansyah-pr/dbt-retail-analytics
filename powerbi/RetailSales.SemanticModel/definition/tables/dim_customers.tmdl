@@ -1,0 +1,133 @@
+/// Retail outlets with ABC segment and activity status.
+table dim_customers
+	lineageTag: cd348c9b-f489-5284-b1ab-613bf710efbe
+
+	column customer_id
+		dataType: string
+		lineageTag: de486c01-d216-5e3d-aaf8-63a10bc39448
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column outlet_name
+		dataType: string
+		lineageTag: 3c64411c-48fe-524a-8366-59dc32919f79
+		summarizeBy: none
+		sourceColumn: outlet_name
+
+		annotation SummarizationSetBy = User
+
+	column channel
+		dataType: string
+		lineageTag: 7227ab21-6917-5f5a-aec0-fa18b00c4489
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: bc5b8b45-348f-56c2-aa0e-77f527cfa445
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: 8009bce5-f3a3-54b9-b2a4-d12c79d6e532
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column created_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9d613714-71c9-5321-b3a9-ae04ff4ac7d5
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = User
+
+	column first_order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 78ae7c9a-a585-5c0d-8902-b10b0c8a97dd
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation SummarizationSetBy = User
+
+	column last_order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 53ab1c2f-2672-5360-b471-d415e1d8a8f3
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		annotation SummarizationSetBy = User
+
+	column lifetime_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 56e742f4-83b7-54b2-a685-5da2c5177478
+		summarizeBy: none
+		sourceColumn: lifetime_orders
+
+		annotation SummarizationSetBy = User
+
+	column lifetime_net_revenue
+		dataType: double
+		formatString: #,0
+		lineageTag: bde0524a-f3be-5732-9f57-8594fe0f572f
+		summarizeBy: none
+		sourceColumn: lifetime_net_revenue
+
+		annotation SummarizationSetBy = User
+
+	column lifetime_gross_margin
+		dataType: double
+		formatString: #,0
+		lineageTag: 965b79ca-f17e-5980-b71b-942280cad23e
+		summarizeBy: none
+		sourceColumn: lifetime_gross_margin
+
+		annotation SummarizationSetBy = User
+
+	column average_order_value
+		dataType: double
+		formatString: #,0
+		lineageTag: aeb8ff82-3630-53a3-bc24-ddc168bf97d9
+		summarizeBy: none
+		sourceColumn: average_order_value
+
+		annotation SummarizationSetBy = User
+
+	column abc_segment
+		dataType: string
+		lineageTag: c00e933d-bbc9-5a13-a028-d79938c253d9
+		summarizeBy: none
+		sourceColumn: abc_segment
+
+		annotation SummarizationSetBy = User
+
+	column activity_status
+		dataType: string
+		lineageTag: c74cb583-d264-550c-9761-fc0370d629d2
+		summarizeBy: none
+		sourceColumn: activity_status
+
+		annotation SummarizationSetBy = User
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_customers.parquet"))
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,168 @@
+/// One row per sales order (dbt mart).
+table fct_orders
+	lineageTag: f5adc489-3ef5-5385-ab94-94c0ff1b4852
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 37bdff82-bc51-5f45-9a99-baa8999ed9bf
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 349c2f93-4770-521c-a6d1-bd2513fa426e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column salesperson_id
+		dataType: string
+		isHidden
+		lineageTag: 6a3c629d-db35-5ff1-b04f-858f655e428d
+		summarizeBy: none
+		sourceColumn: salesperson_id
+
+		annotation SummarizationSetBy = User
+
+	column order_status
+		dataType: string
+		isHidden
+		lineageTag: 9999ed08-3350-52b2-85f7-d95e3b24bd80
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: e5fd77d9-d07a-5b22-9d3f-70c862e5771a
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+	column order_placed_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: afc2cbad-a7e1-5a32-bc8f-f7e8b08c8a2d
+		summarizeBy: none
+		sourceColumn: order_placed_at
+
+		annotation SummarizationSetBy = User
+
+	column updated_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 0775bd0e-5ac9-599d-a1dd-f8acd4b3fcbf
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = User
+
+	column is_recognised_revenue
+		dataType: boolean
+		isHidden
+		lineageTag: a1a20718-9f34-54b1-b4bc-3bdbef8a4f5c
+		summarizeBy: none
+		sourceColumn: is_recognised_revenue
+
+		annotation SummarizationSetBy = User
+
+	column line_count
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9de7ecf2-5da4-503a-8431-cea4dbb1748c
+		summarizeBy: none
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = User
+
+	column total_quantity
+		dataType: double
+		isHidden
+		lineageTag: dc7f8334-ce01-52d0-94df-592ddc20e8ab
+		summarizeBy: none
+		sourceColumn: total_quantity
+
+		annotation SummarizationSetBy = User
+
+	column gross_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: a702b56f-f115-56f5-b77e-c5bc97f6de9c
+		summarizeBy: none
+		sourceColumn: gross_revenue
+
+		annotation SummarizationSetBy = User
+
+	column discount_amount
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 0d0e5afb-033d-5a50-ab44-1b2795d35198
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = User
+
+	column net_revenue
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 4160eb6a-7856-5b18-a9de-eb7691105264
+		summarizeBy: none
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = User
+
+	column cost_of_goods
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: ead586bc-2388-5a50-9c87-066920de1769
+		summarizeBy: none
+		sourceColumn: cost_of_goods
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin
+		dataType: double
+		formatString: #,0
+		isHidden
+		lineageTag: 55815096-217b-5269-95ca-33fcb67dfa9b
+		summarizeBy: none
+		sourceColumn: gross_margin
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin_pct
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 84d55904-2c0f-53e0-a058-d278ecbf11f0
+		summarizeBy: none
+		sourceColumn: gross_margin_pct
+
+		annotation SummarizationSetBy = User
+
+	partition fct_orders = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_orders.parquet"))
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table

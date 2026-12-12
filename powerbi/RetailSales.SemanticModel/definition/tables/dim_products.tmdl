@@ -1,0 +1,90 @@
+/// SKUs with brand and category.
+table dim_products
+	lineageTag: d3e54020-c54b-5735-b768-757bbbd8d94f
+
+	column sku_id
+		dataType: string
+		lineageTag: ca27e9a5-ab79-5dcc-a776-48ad33b78aca
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = User
+
+	column product_name
+		dataType: string
+		lineageTag: c511c291-4ec5-53fe-928e-b90c71c8e1ff
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = User
+
+	column brand
+		dataType: string
+		lineageTag: 44a45849-b593-5779-9409-6f7555197b8e
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: f9e7dabc-bef7-5e2b-b840-afbf7e238032
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column pack_size
+		dataType: string
+		lineageTag: dcba59fe-b6cf-55a4-9848-9ea6e5558b65
+		summarizeBy: none
+		sourceColumn: pack_size
+
+		annotation SummarizationSetBy = User
+
+	column unit_cost
+		dataType: double
+		formatString: #,0
+		lineageTag: 1fcb4410-0062-5e55-9450-fc5da2062ade
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = User
+
+	column list_price
+		dataType: double
+		formatString: #,0
+		lineageTag: a37428a0-68ff-5d63-8f4d-9df2f030e1c1
+		summarizeBy: none
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = User
+
+	column list_margin_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9d4340dd-df23-5949-8147-593494cd8e51
+		summarizeBy: none
+		sourceColumn: list_margin_pct
+
+		annotation SummarizationSetBy = User
+
+	column launched_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d7c6cf4a-5a41-507c-8691-ff698b717ea5
+		summarizeBy: none
+		sourceColumn: launched_on
+
+		annotation SummarizationSetBy = User
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_products.parquet"))
+				in
+				    Source
+
+
+	annotation PBI_ResultType = Table
