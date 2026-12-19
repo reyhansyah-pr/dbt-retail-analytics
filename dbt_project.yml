@@ -16,6 +16,12 @@ vars:
   # so late status updates (cancellations, returns) are picked up.
   incremental_lookback_days: 3
 
+  # Revenue anomaly monitoring (models/marts/monitoring).
+  anomaly_baseline_weeks: 8      # same-weekday history used as the baseline
+  anomaly_min_history_weeks: 4   # don't score a weekday until it has this much history
+  anomaly_z_threshold: 4         # robust z-score that counts as an anomaly (about 1 alert a month on this data)
+  anomaly_monitor_days: 7        # window checked by the monitoring test
+
 models:
   retail_analytics:
     +persist_docs:

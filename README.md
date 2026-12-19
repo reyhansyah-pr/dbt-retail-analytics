@@ -2,7 +2,8 @@
 
 A production-style dbt project for an FMCG distributor: raw order-system extracts
 go in, tested and documented sales marts come out, and an executive Power BI
-dashboard sits on top.
+dashboard sits on top. A semantic layer defines the business metrics once, and
+a monitoring model flags revenue anomalies.
 
 ![Executive Sales Overview](powerbi/screenshots/executive-overview.jpg)
 
@@ -18,8 +19,10 @@ on **Snowflake** or **BigQuery** by switching the profile.
 
 | | |
 |---|---|
-| **Models** | 5 raw · 5 staging · 1 intermediate · 6 marts (incl. 1 incremental, 1 with an enforced contract) |
-| **Tests** | 55 data tests: generic, custom generic and singular (revenue reconciliation) |
+| **Models** | 5 raw · 5 staging · 1 intermediate · 7 marts (incl. 1 incremental, 1 with an enforced contract) |
+| **Tests** | 60 data tests (generic, custom generic, singular revenue reconciliation, a monitoring check) + 1 unit test |
+| **Semantic layer** | 3 semantic models and 12 metrics (MetricFlow spec), reconciled to the finance mart |
+| **Monitoring** | Daily revenue anomaly detection (same-weekday median/MAD baseline) with a warn-level alert test |
 | **History** | Type 2 snapshot of product cost and price |
 | **Lineage** | Exposure linking the marts to the executive Power BI dashboard |
 | **Portability** | Cross-database macros using `adapter.dispatch` |
@@ -62,8 +65,10 @@ flowchart LR
         dp[dim_products]
         dd[dim_date]
         fs[fct_sales_monthly_by_region<br/><i>contract enforced</i>]
+        fa[fct_daily_revenue_anomalies<br/><i>monitoring</i>]
     end
 
+    sem{{Semantic layer<br/>12 metrics}}
     pbi[[Executive Sales Dashboard<br/>Power BI]]
 
     xc --> rc; xp --> rp; xo --> ro; xl --> rl; xt --> rt
@@ -75,6 +80,8 @@ flowchart LR
     sp --> dp
     fo --> fs; dc --> fs; st --> fs
     fs --> pbi; dc --> pbi; dp --> pbi; fo --> pbi
+    fl --> sem; dc --> sem; dp --> sem; dd --> sem
+    fl --> fa; dd --> fa
 ```
 
 ## The data problems it solves
@@ -165,6 +172,42 @@ for the warehouse connector. The model and report stay the same.
 | `dim_products` | SKU | Brand and category hierarchy, list margin |
 | `dim_date` | Day | Calendar for time intelligence in BI tools |
 | `fct_sales_monthly_by_region` | Month × region | Revenue vs. target, YoY growth (dashboard table) |
+| `fct_daily_revenue_anomalies` | Day | Revenue vs. same-weekday baseline, anomaly flags |
+
+## Semantic layer and monitoring
+
+### Semantic layer
+
+[`models/marts/semantic/_semantic_models.yml`](models/marts/semantic/_semantic_models.yml)
+defines each business metric once: net revenue, gross margin %, orders,
+buying customers, average order value, discount rate and completion rate. Each
+definition includes the rule that only completed orders count as revenue, so no
+consumer can forget it.
+
+The definitions reconcile with the finance mart: net revenue and order counts by
+region from MetricFlow match `fct_sales_monthly_by_region` to the cent.
+
+```bash
+pip install "dbt-metricflow[dbt-duckdb]"
+mf query --metrics net_revenue,order_count,average_order_value --group-by customer__region
+```
+
+### Revenue anomaly detection
+
+[`fct_daily_revenue_anomalies`](models/marts/monitoring/fct_daily_revenue_anomalies.sql)
+compares each day's recognised revenue with the same weekday over the previous
+8 weeks, using the **median and median absolute deviation** rather than the mean
+and standard deviation. With a mean/stddev baseline, one big spike inflates the
+baseline enough to hide a dead day the next week. Median/MAD ignores single
+outliers, so both get caught.
+
+- Days with no orders count as zero revenue, so a broken feed shows up as a drop.
+- A **dbt unit test** proves the logic: steady Mondays, then a 10x spike, then a
+  silent Monday. Both are flagged, normal weeks aren't, and cancelled orders are ignored.
+- [`assert_no_recent_revenue_anomalies`](tests/monitoring/assert_no_recent_revenue_anomalies.sql)
+  is a `warn`-severity test over the last 7 days. It's the hook for an alert after each load.
+- The threshold (robust z ≥ 4) gives about one alert a month on this data. It's set in
+  `dbt_project.yml` with the other tuning variables.
 
 ## Run it
 
@@ -209,8 +252,10 @@ models/
   marts/
     core/        facts and dimensions
     sales/       dashboard table + exposure
+    semantic/    semantic models + metrics (MetricFlow)
+    monitoring/  daily revenue anomaly model + unit test
 macros/          cross-database helpers, schema naming
-tests/           singular tests + custom generic tests
+tests/           singular tests, custom generic tests, monitoring check
 snapshots/       SCD Type 2 product history
 scripts/         synthetic data generator + Parquet export for Power BI
 powerbi/
