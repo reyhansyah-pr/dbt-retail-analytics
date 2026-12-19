@@ -67,7 +67,11 @@ models:
 
   - name: dim_date
     description: Calendar table, one row per day from 2024-01-01 to 2025-12-31.
+    # Also the semantic layer's time spine (fills empty days in time-series metrics).
+    time_spine:
+      standard_granularity_column: date_day
     columns:
       - name: date_day
         description: Primary key.
+        granularity: day
         data_tests: [unique, not_null]

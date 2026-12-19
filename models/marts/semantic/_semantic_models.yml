@@ -1,0 +1,200 @@
+version: 2
+
+# Semantic layer (MetricFlow spec).
+#
+# The marts hold the data. This file holds the *definitions*: what "net revenue",
+# "orders" or "average order value" mean, which filters they always carry, and
+# which dimensions they can be sliced by. Query them with MetricFlow
+# (`mf query`), and any tool that reads the semantic manifest gets the same numbers.
+
+semantic_models:
+  - name: order_lines
+    description: Order-line grain sales facts with the full revenue waterfall.
+    model: ref('fct_order_lines')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - name: order_line
+        type: primary
+        expr: order_line_id
+      - name: order
+        type: foreign
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+      - name: product
+        type: foreign
+        expr: sku_id
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_status
+        type: categorical
+      - name: is_recognised_revenue
+        type: categorical
+    measures:
+      # Revenue measures only count completed orders (recognised revenue),
+      # the same rule the finance-facing monthly mart uses.
+      - name: recognised_net_revenue
+        description: Net revenue (gross minus discount) on completed orders, IDR.
+        agg: sum
+        expr: case when is_recognised_revenue then net_revenue else 0 end
+      - name: recognised_gross_revenue
+        description: Gross revenue on completed orders, IDR.
+        agg: sum
+        expr: case when is_recognised_revenue then gross_revenue else 0 end
+      - name: recognised_discount_amount
+        description: Discount given on completed orders, IDR.
+        agg: sum
+        expr: case when is_recognised_revenue then discount_amount else 0 end
+      - name: recognised_gross_margin
+        description: Net revenue minus cost of goods on completed orders, IDR.
+        agg: sum
+        expr: case when is_recognised_revenue then gross_margin else 0 end
+      - name: recognised_units
+        description: Units (cases) sold on completed orders.
+        agg: sum
+        expr: case when is_recognised_revenue then quantity else 0 end
+      - name: recognised_orders
+        description: Distinct completed orders.
+        agg: count_distinct
+        expr: case when is_recognised_revenue then order_id end
+      - name: buying_customers
+        description: Distinct customers with at least one completed order.
+        agg: count_distinct
+        expr: case when is_recognised_revenue then customer_id end
+      - name: all_orders
+        description: Distinct orders in any status (completed, cancelled, returned...).
+        agg: count_distinct
+        expr: order_id
+      - name: cancelled_or_returned_orders
+        description: Distinct orders that did not complete.
+        agg: count_distinct
+        expr: case when not is_recognised_revenue then order_id end
+
+  - name: customers
+    description: Retail outlets (the distributor's customers).
+    model: ref('dim_customers')
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: region
+        type: categorical
+      - name: city
+        type: categorical
+      - name: channel
+        type: categorical
+      - name: abc_segment
+        type: categorical
+      - name: activity_status
+        type: categorical
+
+  - name: products
+    description: SKUs in the catalogue.
+    model: ref('dim_products')
+    entities:
+      - name: product
+        type: primary
+        expr: sku_id
+    dimensions:
+      - name: brand
+        type: categorical
+      - name: category
+        type: categorical
+      - name: product_name
+        type: categorical
+
+metrics:
+  - name: net_revenue
+    label: Net revenue
+    description: Recognised net revenue (completed orders only), IDR. The headline sales number.
+    type: simple
+    type_params:
+      measure: recognised_net_revenue
+
+  - name: gross_revenue
+    label: Gross revenue
+    description: Recognised revenue before discounts, IDR.
+    type: simple
+    type_params:
+      measure: recognised_gross_revenue
+
+  - name: discount_amount
+    label: Discount amount
+    description: Discounts given on completed orders, IDR.
+    type: simple
+    type_params:
+      measure: recognised_discount_amount
+
+  - name: gross_margin
+    label: Gross margin
+    description: Recognised net revenue minus cost of goods, IDR.
+    type: simple
+    type_params:
+      measure: recognised_gross_margin
+
+  - name: units_sold
+    label: Units sold
+    description: Cases sold on completed orders.
+    type: simple
+    type_params:
+      measure: recognised_units
+
+  - name: order_count
+    label: Orders
+    description: Number of completed orders.
+    type: simple
+    type_params:
+      measure: recognised_orders
+
+  - name: buying_customers
+    label: Buying customers
+    description: Distinct outlets with at least one completed order in the period.
+    type: simple
+    type_params:
+      measure: buying_customers
+
+  - name: gross_margin_pct
+    label: Gross margin %
+    description: Gross margin divided by net revenue.
+    type: ratio
+    type_params:
+      numerator: gross_margin
+      denominator: net_revenue
+
+  - name: discount_rate
+    label: Discount rate
+    description: Discount amount divided by gross revenue.
+    type: ratio
+    type_params:
+      numerator: discount_amount
+      denominator: gross_revenue
+
+  - name: average_order_value
+    label: Average order value
+    description: Net revenue per completed order, IDR.
+    type: ratio
+    type_params:
+      numerator: net_revenue
+      denominator: order_count
+
+  - name: order_completion_rate
+    label: Order completion rate
+    description: Completed orders divided by all orders placed.
+    type: ratio
+    type_params:
+      numerator: order_count
+      denominator:
+        name: orders_placed
+
+  - name: orders_placed
+    label: All orders placed
+    description: Orders in any status. Used as the denominator of the completion rate.
+    type: simple
+    type_params:
+      measure: all_orders
