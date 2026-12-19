@@ -1,0 +1,20 @@
+version: 2
+
+# Raw layer: one table per source extract, loaded exactly as received
+# (every column is text). No renaming, typing or cleaning happens here;
+# that is staging's job. These tables let you query the untouched source
+# data inside the warehouse.
+
+models:
+  - name: raw_customers
+    description: As-is copy of the retail outlets extract.
+  - name: raw_products
+    description: As-is copy of the SKU extract.
+  - name: raw_orders
+    description: >
+      As-is copy of the order headers extract. Still contains the re-sent
+      versions of each order; staging deduplicates them.
+  - name: raw_order_lines
+    description: As-is copy of the order lines extract.
+  - name: raw_sales_targets
+    description: As-is copy of the sales planning team's monthly targets sheet.

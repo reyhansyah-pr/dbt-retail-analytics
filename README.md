@@ -18,7 +18,7 @@ on **Snowflake** or **BigQuery** by switching the profile.
 
 | | |
 |---|---|
-| **Models** | 5 staging · 1 intermediate · 6 marts (incl. 1 incremental, 1 with an enforced contract) |
+| **Models** | 5 raw · 5 staging · 1 intermediate · 6 marts (incl. 1 incremental, 1 with an enforced contract) |
 | **Tests** | 55 data tests: generic, custom generic and singular (revenue reconciliation) |
 | **History** | Type 2 snapshot of product cost and price |
 | **Lineage** | Exposure linking the marts to the executive Power BI dashboard |
@@ -31,7 +31,11 @@ on **Snowflake** or **BigQuery** by switching the profile.
 
 ```mermaid
 flowchart LR
-    subgraph sources[Sources]
+    subgraph sources[Sources: CSV extracts]
+        xc([customers]); xp([products]); xo([orders]); xl([order_lines]); xt([sales_targets])
+    end
+
+    subgraph raw[Raw: as-is copy]
         rc[raw_customers]
         rp[raw_products]
         ro[raw_orders]
@@ -62,6 +66,7 @@ flowchart LR
 
     pbi[[Executive Sales Dashboard<br/>Power BI]]
 
+    xc --> rc; xp --> rp; xo --> ro; xl --> rl; xt --> rt
     rc --> sc; rp --> sp; ro --> so; rl --> sl; rt --> st
     sl --> ip; so --> ip; sp --> ip
     ip --> fl --> fo
@@ -184,7 +189,7 @@ To regenerate the raw data: `python scripts/generate_data.py`.
 
 1. `pip install dbt-snowflake` (or `dbt-bigquery`).
 2. Load the CSVs in `data/raw/` into raw tables.
-3. In `models/staging/*/_*__sources.yml`, remove `external_location` and set
+3. In `models/raw/_raw__sources.yml`, remove `external_location` and set
    `database` and `schema` to where you loaded them.
 4. Uncomment the matching target in `profiles.yml` and run
    `dbt build --profiles-dir . --target snowflake`.
@@ -196,8 +201,9 @@ The macros dispatch to warehouse-specific SQL where needed (for example,
 
 ```
 models/
+  raw/           sources + an as-is copy of each extract (no transformation)
   staging/
-    retail/      sources + one model per raw table
+    retail/      one cleaning model per raw table
     planning/    sales targets
   intermediate/  joins and calculations, not exposed to BI
   marts/

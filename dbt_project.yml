@@ -21,6 +21,10 @@ models:
     +persist_docs:
       relation: true
       columns: true
+    raw:
+      # Exact copies of the source extracts: no renaming, typing or cleaning.
+      +schema: raw
+      +materialized: table
     staging:
       +schema: staging
       +materialized: view

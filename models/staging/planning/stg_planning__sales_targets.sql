@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('planning', 'raw_sales_targets') }}
+    select * from {{ ref('raw_sales_targets') }}
 
 )
 

@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('retail', 'raw_orders') }}
+    select * from {{ ref('raw_orders') }}
 
 ),
 
