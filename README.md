@@ -185,6 +185,41 @@ dbt docs serve --profiles-dir .  # browse the docs and lineage graph
 
 To regenerate the raw data: `python scripts/generate_data.py`.
 
+### Query the data in your browser (DuckDB UI)
+
+Everything dbt builds lands in `retail_analytics.duckdb`. To explore it with
+SQL in a browser, run this from the project root with the venv active:
+
+```bash
+python scripts/duckdb_ui.py
+```
+
+This opens the DuckDB UI at <http://localhost:4213>, with the project database
+attached **read-only** as `retail_analytics`. Each layer has its own schema:
+
+| Schema | Contents |
+|---|---|
+| `main_raw` | As-is copies of the source extracts (every column is text) |
+| `main_staging` | Cleaned and typed views |
+| `main_marts` | Facts, dimensions and the dashboard table |
+| `snapshots` | SCD Type 2 product history |
+
+```sql
+select * from retail_analytics.main_marts.fct_sales_monthly_by_region
+order by sales_month desc, region;
+```
+
+Press **Ctrl+C** in that terminal to stop it. DuckDB lets only one process
+write to the database file, so **stop the UI before running `dbt build`**,
+then start it again afterwards. If it's running in a terminal you can't find,
+on Windows:
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+  Where-Object CommandLine -like '*duckdb_ui*' |
+  ForEach-Object { Stop-Process -Id $_.ProcessId }
+```
+
 ### On Snowflake or BigQuery
 
 1. `pip install dbt-snowflake` (or `dbt-bigquery`).
@@ -212,7 +247,8 @@ models/
 macros/          cross-database helpers, schema naming
 tests/           singular tests + custom generic tests
 snapshots/       SCD Type 2 product history
-scripts/         synthetic data generator + Parquet export for Power BI
+scripts/         synthetic data generator, Parquet export for Power BI,
+                 DuckDB browser UI launcher
 powerbi/
   RetailSales.pbip             open this in Power BI Desktop
   RetailSales.SemanticModel/   TMDL: tables, relationships, DAX measures
